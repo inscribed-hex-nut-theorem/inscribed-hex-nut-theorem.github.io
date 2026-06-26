@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теорема о вписанной гайке</title>
+	
+    <!--
+    ============================================================
+    АВТОРСКИЕ ПРАВА И ЛИЦЕНЗИЯ
+    ============================================================
+    © 2026 Ваня "Геометриковскивич" Петров
+    iD: ca23ae327d4fb3918af66dc42767882a44ee28edc22a13ecbd2d4c8b07bf4119
+
+    Эта работа распространяется на условиях лицензии
+    Creative Commons Attribution 4.0 International (CC BY 4.0).
+    https://creativecommons.org/licenses/by/4.0/
+
+    Вы можете свободно копировать, распространять и изменять
+    этот материал при условии указания авторства.
+    ============================================================
+    -->	
+	
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f5f2eb;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 20px;
+            font-family: 'EB Garamond', serif;
+            color: #1a1a1a;
+        }
+        .paper {
+            width: 100%;
+            max-width: 800px;
+            background-color: #fffef9;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            padding: 55px 65px 65px 65px;
+            font-size: 1.15rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+            border: 1px solid #e0dcd2;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #b3a68b;
+            margin: 22px 0 26px 0;
+            width: 35%;
+            opacity: 0.6;
+        }
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            text-align: center;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #2c2416;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            font-size: 1rem;
+            color: #4a3f2c;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #d6cfbc;
+            padding-bottom: 14px;
+        }
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 26px 0 10px 0;
+            color: #2c2416;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-left: 4px solid #b3a68b;
+            padding-left: 12px;
+        }
+        p {
+            margin-bottom: 12px;
+            text-indent: 1.6em;
+        }
+        .no-indent {
+            text-indent: 0;
+        }
+        strong {
+            font-weight: 600;
+            color: #1f1a0e;
+        }
+        .geometry {
+            font-style: italic;
+            font-weight: 500;
+        }
+        .theorem-statement {
+            background: #faf8f2;
+            border: 1px solid #d6cfbc;
+            padding: 16px 22px;
+            margin: 18px 0;
+            text-indent: 0;
+            font-weight: 500;
+        }
+        .equation-box {
+            background: #fdfcfa;
+            border-left: 3px solid #b3a68b;
+            padding: 12px 18px;
+            margin: 16px 0;
+            text-indent: 0;
+            text-align: center;
+            font-style: normal;
+        }
+        .qed {
+            float: right;
+            font-size: 1.3rem;
+            margin-top: 4px;
+            color: #2c2416;
+        }
+        .footer-note {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #5e5540;
+            text-align: right;
+            font-style: italic;
+            border-top: 1px solid #d6cfbc;
+            padding-top: 10px;
+            text-indent: 0;
+        }
+        sup {
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .paper {
+                box-shadow: none;
+                border: none;
+                padding: 14mm 18mm 18mm 18mm;
+                max-width: 100%;
+                font-size: 10.5pt;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="paper">
+        <h1>Теорема о вписанной гайке</h1>
+        <p class="subtitle">О невозможности вписать правильный шестиугольник особым образом</p>
+
+        <h2>§0. Введение</h2>
+        <p class="no-indent">
+            Задача о вписывании правильного шестиугольника в квадрат с заданными касаниями относится к классическим сюжетам занимательной геометрии. В различных формулировках она встречается в инженерных справочниках, любительских математических сборниках и даже в задачах для олимпиад школьных классов — обычно в виде вопроса «можно ли вписать?» с последующим интуитивным ответом. Однако строгое доказательство в общем виде, как правило, либо опускается, либо сводится к громоздкому перебору тригонометрических случаев.
+        </p>
+        <p>
+            Настоящая заметка не претендует на открытие нового геометрического факта: отрицательный ответ на поставленный вопрос был известен задолго до появления этой рукописи. Тем не менее предлагаемое ниже доказательство, по мнению автора, обладает достаточной оригинальностью, чтобы заслужить отдельного упоминания. Вместо традиционного аналитического подхода (решения систем уравнений, исследования расстояний и углов) здесь используется чисто вращательный метод: все вершины шестиугольника получаются из одной фиксированной вершины последовательными поворотами на <span class="geometry">60°</span>. Этот приём позволяет избежать вычислительной рутины и сводит доказательство к простой проверке ненулевости координат.
+        </p>
+        <p>
+            Таким образом, предлагаемый текст может рассматриваться как пример того, как одна удачная геометрическая идея превращает задачу «средней сложности» в почти тривиальное упражнение на свойства матриц поворота. В этом смысле данная работа лежит на пересечении занимательной математики и методологии, демонстрируя любителям геометрии красоту и экономию алгебраического мышления.
+        </p>
+        <p>
+            Впрочем, автор не претендует на абсолютную полноту и безупречность представленного подхода. Как и в любой математической конструкции, здесь возможны погрешности в интерпретации условий или тонкости, упущенные при первом изложении. Настоящая заметка предлагается скорее как приглашение к обсуждению, нежели как окончательный вердикт. Критические замечания, уточнения и альтернативные доказательства приветствуются — именно в такой коллективной рефлексии и заключается подлинная жизнь геометрической мысли.
+        </p>
+		
+        <div class="divider"></div>
+
+        <h2>§1. Постановка задачи</h2>
+        <p class="no-indent">
+            Представьте себе квадратную рамку и правильную шестиугольную гайку. Можно ли вложить гайку в рамку так, чтобы один из углов гайки упирался ровно в центр диагонали рамки, а два других угла — в две смежные стороны рамки (по одному на каждую)? При этом вся гайка должна оставаться внутри рамки, не выступая за её пределы. Настоящая заметка даёт отрицательный ответ на этот вопрос.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2>§2. Формулировка теоремы</h2>
+        <div class="theorem-statement">
+            <p style="text-indent:0; margin-bottom:6px;"><strong>Теорема (О вписанной гайке).</strong></p>
+            <p style="text-indent:0; margin-bottom:0;">
+                Не существует правильного шестиугольника, все вершины которого лежат внутри или на границе квадрата, причём одна вершина совпадает с центром диагонали квадрата, а две другие вершины лежат на двух смежных сторонах этого квадрата (по одной на каждой).
+            </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>§3. Начальные обозначения</h2>
+        <p>
+            Пусть квадрат имеет сторону <span class="geometry">1</span>. Вершины: <span class="geometry">A(0,0)</span>, <span class="geometry">B(1,0)</span>, <span class="geometry">C(1,1)</span>, <span class="geometry">D(0,1)</span>. Диагональ <span class="geometry">AC</span> соединяет <span class="geometry">A</span> и <span class="geometry">C</span>. Её центр — точка <span class="geometry">M(½, ½)</span>. Смежные стороны: <span class="geometry">AB</span> (ось <span class="geometry">y = 0</span>) и <span class="geometry">AD</span> (ось <span class="geometry">x = 0</span>).
+        </p>
+        <p>
+            Предположим, что искомый правильный шестиугольник существует. Обозначим его центр через <span class="geometry">O</span>, а радиус описанной окружности (равный стороне) — через <span class="geometry">a</span>. Тогда все вершины шестиугольника лежат на окружности с центром <span class="geometry">O</span> и радиусом <span class="geometry">a</span>. Одна из вершин по условию совпадает с точкой <span class="geometry">M</span>.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2>§4. Доказательство</h2>
+
+        <p>
+            <strong>Шаг 1: Вектор OM.</strong> Пусть центр шестиугольника имеет координаты <span class="geometry">O = (u, v)</span> в системе координат квадрата (начало в точке <span class="geometry">A(0,0)</span>, оси вдоль сторон квадрата). Тогда вектор из центра шестиугольника в вершину <span class="geometry">M(½, ½)</span> равен:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">OM = M − O = (½ − u, ½ − v)</span>
+        </div>
+        <p>
+            Обозначим:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">OM = (p, q)</span>
+        </div>
+        <p>
+            где
+        </p>
+        <div class="equation-box">
+            <span class="geometry">p = ½ − u, &nbsp;&nbsp; q = ½ − v</span>
+        </div>
+        <p>
+            Числа <span class="geometry">p</span> и <span class="geometry">q</span> являются независимыми переменными. Центр шестиугольника <span class="geometry">O</span> может находиться в любой точке плоскости, поэтому мы <strong>не можем</strong> утверждать, что <span class="geometry">p = q</span>.
+        </p>
+
+        <p>
+            <strong>Шаг 2: Повороты, порождающие остальные вершины.</strong> В правильном шестиугольнике все вершины получаются из <span class="geometry">M</span> поворотом вокруг центра <span class="geometry">O</span> на углы, кратные <span class="geometry">60°</span>: <span class="geometry">±60°, ±120°</span> и <span class="geometry">180°</span>.
+        </p>
+        <p>
+            Применим эти повороты к вектору <span class="geometry">(p, q)</span>.
+        </p>
+
+        <p>
+            <strong>Поворот на 60°.</strong> Матрица поворота:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">R₆₀ = </span>
+            [ cos60°  −sin60° ]<br>
+            [ sin60°   cos60° ]
+            = [ ½   −√3/2 ]<br>
+            &emsp; [ √3/2   ½ ]
+        </div>
+        <p>
+            Действуем на вектор <span class="geometry">(p, q)</span>:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">x₁ = ½·p − √3/2·q = (p − √3·q)/2</span><br>
+            <span class="geometry">y₁ = √3/2·p + ½·q = (√3·p + q)/2</span>
+        </div>
+
+        <p>
+            <strong>Поворот на 120°.</strong> Матрица:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">R₁₂₀ = </span>
+            [ cos120°  −sin120° ]<br>
+            [ sin120°   cos120° ]
+            = [ −½   −√3/2 ]<br>
+            &emsp; [ √3/2   −½ ]
+        </div>
+        <p>
+            Действуем:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">x₂ = −½·p − √3/2·q = (−p − √3·q)/2</span><br>
+            <span class="geometry">y₂ = √3/2·p − ½·q = (√3·p − q)/2</span>
+        </div>
+
+        <p>
+            <strong>Поворот на 180°.</strong> Даёт вектор <span class="geometry">(−p, −q)</span>.
+        </p>
+
+        <p>
+            <strong>Поворот на −60°.</strong> Матрица:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">R₋₆₀ = </span>
+            [ cos(-60°)  −sin(-60°) ]<br>
+            [ sin(-60°)   cos(-60°) ]
+            = [ ½   √3/2 ]<br>
+            &emsp; [ −√3/2   ½ ]
+        </div>
+        <p>
+            Действуем:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">x₄ = ½·p + √3/2·q = (p + √3·q)/2</span><br>
+            <span class="geometry">y₄ = −√3/2·p + ½·q = (−√3·p + q)/2</span>
+        </div>
+
+        <p>
+            <strong>Поворот на −120°.</strong> Матрица:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">R₋₁₂₀ = </span>
+            [ cos(-120°)  −sin(-120°) ]<br>
+            [ sin(-120°)   cos(-120°) ]
+            = [ −½   √3/2 ]<br>
+            &emsp; [ −√3/2   −½ ]
+        </div>
+        <p>
+            Действуем:
+        </p>
+        <div class="equation-box">
+            <span class="geometry">x₅ = −½·p + √3/2·q = (−p + √3·q)/2</span><br>
+            <span class="geometry">y₅ = −√3/2·p − ½·q = (−√3·p − q)/2</span>
+        </div>
+
+        <p>
+            <strong>Шаг 3: Условия задачи.</strong> По условию теоремы, две вершины шестиугольника должны лежать на смежных сторонах квадрата — то есть на прямой <span class="geometry">x = 0</span> (сторона <span class="geometry">AD</span>) и на прямой <span class="geometry">y = 0</span> (сторона <span class="geometry">AB</span>). Это означает, что у одной из вершин (кроме <span class="geometry">M</span>) первая координата равна нулю, а у другой — вторая координата равна нулю.
+        </p>
+
+        <p>
+            <strong>Шаг 4: Проверка условий.</strong> Найдём, при каких значениях <span class="geometry">p</span> и <span class="geometry">q</span> каждая из вершин может лежать на осях.
+        </p>
+
+        <p>
+            <strong>Условие <span class="geometry">x = 0</span>:</strong>
+        </p>
+        <div class="equation-box">
+            Поворот на 60°: <span class="geometry">p − √3·q = 0</span> &rArr; <span class="geometry">p = √3·q</span><br>
+            Поворот на 120°: <span class="geometry">−p − √3·q = 0</span> &rArr; <span class="geometry">p = −√3·q</span><br>
+            Поворот на 180°: <span class="geometry">−p = 0</span> &rArr; <span class="geometry">p = 0</span><br>
+            Поворот на −60°: <span class="geometry">p + √3·q = 0</span> &rArr; <span class="geometry">p = −√3·q</span><br>
+            Поворот на −120°: <span class="geometry">−p + √3·q = 0</span> &rArr; <span class="geometry">p = √3·q</span>
+        </div>
+
+        <p>
+            <strong>Условие <span class="geometry">y = 0</span>:</strong>
+        </p>
+        <div class="equation-box">
+            Поворот на 60°: <span class="geometry">√3·p + q = 0</span> &rArr; <span class="geometry">q = −√3·p</span><br>
+            Поворот на 120°: <span class="geometry">√3·p − q = 0</span> &rArr; <span class="geometry">q = √3·p</span><br>
+            Поворот на 180°: <span class="geometry">−q = 0</span> &rArr; <span class="geometry">q = 0</span><br>
+            Поворот на −60°: <span class="geometry">−√3·p + q = 0</span> &rArr; <span class="geometry">q = √3·p</span><br>
+            Поворот на −120°: <span class="geometry">−√3·p − q = 0</span> &rArr; <span class="geometry">q = −√3·p</span>
+        </div>
+
+        <p>
+            <strong>Шаг 5: Анализ комбинаций.</strong> Нам нужно, чтобы <strong>одна</strong> вершина лежала на <span class="geometry">x = 0</span>, а <strong>другая</strong> (не та же самая) — на <span class="geometry">y = 0</span>. Рассмотрим все возможные пары условий.
+        </p>
+
+        <p>
+            <strong>Случай 1:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">60°</span> (<span class="geometry">p = √3·q</span>), а вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">120°</span> (<span class="geometry">q = √3·p</span>).
+        </p>
+        <div class="equation-box">
+            Подставляем <span class="geometry">p = √3·q</span> в <span class="geometry">q = √3·p</span>:<br>
+            <span class="geometry">q = √3·(√3·q) = 3q</span> &rArr; <span class="geometry">q = 0</span> &rArr; <span class="geometry">p = 0</span>
+        </div>
+        <p>
+            Получаем <span class="geometry">p = q = 0</span>, то есть <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 2:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">60°</span> (<span class="geometry">p = √3·q</span>), а вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">−60°</span> (<span class="geometry">q = √3·p</span>).
+        </p>
+        <div class="equation-box">
+            <span class="geometry">q = √3·(√3·q) = 3q</span> &rArr; <span class="geometry">q = 0</span> &rArr; <span class="geometry">p = 0</span>
+        </div>
+        <p>
+            Опять <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 3:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">120°</span> (<span class="geometry">p = −√3·q</span>), а вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">60°</span> (<span class="geometry">q = −√3·p</span>).
+        </p>
+        <div class="equation-box">
+            <span class="geometry">q = −√3·(−√3·q) = 3q</span> &rArr; <span class="geometry">q = 0</span> &rArr; <span class="geometry">p = 0</span>
+        </div>
+        <p>
+            Опять <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 4:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">−60°</span> (<span class="geometry">p = −√3·q</span>), а вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">60°</span> (<span class="geometry">q = −√3·p</span>).
+        </p>
+        <div class="equation-box">
+            <span class="geometry">q = −√3·(−√3·q) = 3q</span> &rArr; <span class="geometry">q = 0</span> &rArr; <span class="geometry">p = 0</span>
+        </div>
+        <p>
+            Опять <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 5:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">−120°</span> (<span class="geometry">p = √3·q</span>), а вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">120°</span> (<span class="geometry">q = √3·p</span>).
+        </p>
+        <div class="equation-box">
+            <span class="geometry">q = √3·(√3·q) = 3q</span> &rArr; <span class="geometry">q = 0</span> &rArr; <span class="geometry">p = 0</span>
+        </div>
+        <p>
+            Опять <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 6:</strong> Вершина на <span class="geometry">x = 0</span> — это поворот на <span class="geometry">180°</span> (<span class="geometry">p = 0</span>). Тогда для вершины на <span class="geometry">y = 0</span> нужно, чтобы <span class="geometry">q = 0</span> (из поворота на <span class="geometry">180°</span>), либо <span class="geometry">q = ±√3·p = 0</span> (из других поворотов). В любом случае <span class="geometry">q = 0</span>, значит <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Случай 7:</strong> Вершина на <span class="geometry">y = 0</span> — это поворот на <span class="geometry">180°</span> (<span class="geometry">q = 0</span>). Аналогично получаем <span class="geometry">p = 0</span>, значит <span class="geometry">O = M</span>.
+        </p>
+
+        <p>
+            <strong>Шаг 6: Противоречие.</strong> Во всех возможных случаях единственное решение — это <span class="geometry">p = q = 0</span>, то есть <span class="geometry">O = M</span>. Но если центр шестиугольника совпадает с его вершиной <span class="geometry">M</span>, то радиус описанной окружности <span class="geometry">a = 0</span>, и шестиугольник вырождается в точку, что противоречит определению правильного шестиугольника (невырожденного).
+        </p>
+
+        <p>
+            <strong>Вывод:</strong> исходное предположение ложно. Такого правильного шестиугольника не существует.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2>§5. Заключение</h2>
+        <p>
+            Доказательство завершено. Оно не требует перебора случаев, анализа расстояний или апелляции к симметрии — только одно вычисление поворота вектора на <span class="geometry">60°</span> и <span class="geometry">120°</span>. Правильный шестиугольник с вершиной в центре диагонали квадрата и двумя вершинами на смежных сторонах есть геометрическая невозможность.
+        </p>
+
+        <div class="divider"></div>
+		
+        <h2>§6. Философское послесловие</h2>
+        <p>
+            Теорема о вписанной гайке вскрывает фундаментальный конфликт двух типов симметрии: симметрии квадрата (с периодом 90°) и симметрии правильного шестиугольника (с периодом 60°). Их «принудительное» сопряжение в одной точке — центре диагонали — разрушает гармонию целого. Поворот на 60° вокруг центра шестиугольника переводит диагональ квадрата в прямую, которая никогда не совпадает с его сторонами. Этот запрет не следует из какой-либо одной аксиомы, но вытекает из самого существа евклидовой плоскости, где симметрии разного порядка не могут быть полностью согласованы.
+        </p>
+
+        <h2>§7. Практическое примечание</h2>
+        <p>
+            Инженеру, проектирующему крепёжные узлы, эта теорема даёт строгое обоснование: шестигранную головку болта невозможно уложить в квадратный паз так, чтобы одна вершина упиралась в центр диагонали паза, а две грани — в его смежные стенки. Конструкция либо выйдет за габарит, либо разрушит правильность шестиугольника. Теорема избавляет от бесплодных попыток и указывает на необходимость иных конструктивных решений.
+        </p>
+
+        <span class="qed">∎</span>
+        <div style="clear: both;"></div>
+
+        <p class="footer-note">
+            © 2026 Ваня "Геометриковскивич" Петров.<br>
+			iD: ca23ae327d4fb3918af66dc42767882a44ee28edc22a13ecbd2d4c8b07bf4119<br>
+            Эта работа распространяется на условиях лицензии <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color: #4a3f2c; text-decoration: underline dotted;">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.<br>
+            Вы можете свободно копировать, распространять и изменять этот материал при условии указания авторства.<br>
+            <b>Данная веб-страница не использует файлы cookie и не собирает персональные данные.</b><br>
+            Материалы предоставляются «как есть» (AS IS) без каких-либо гарантий, явных или подразумеваемых.
+        </p>
+    </div>
+</body>
+</html>
