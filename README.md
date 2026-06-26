@@ -10,7 +10,7 @@
 
 ## 👤 Автор
 
-**Ваня **Геометриковскивич** Петров**
+**Ваня "Геометриковскивич" Петров**
 
 - GitHub: [inscribed-hex-nut-theorem](https://inscribed-hex-nut-theorem.github.io)
 
